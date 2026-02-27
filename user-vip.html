@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>订阅会员管理</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="page-body">
+    <div class="page-header"><h2>订阅会员管理</h2></div>
+    <div class="filter-bar">
+        <div class="filter-group"><label>用户ID：</label><input class="form-control" placeholder="请输入" style="width:140px"></div>
+        <div class="filter-group"><label>会员类型：</label><select class="form-control" style="width:130px"><option>全部</option><option>终身会员</option><option>年会员</option><option>月会员</option><option>周会员</option></select></div>
+        <div class="filter-group"><label>状态：</label><select class="form-control" style="width:120px"><option>全部</option><option>有效</option><option>已过期</option></select></div>
+        <button class="btn btn-primary btn-sm"><i class="fas fa-search"></i> 搜索</button>
+        <button class="btn btn-secondary btn-sm"><i class="fas fa-redo"></i> 重置</button>
+    </div>
+    <div class="card"><div class="card-body"><div class="table-wrapper"><table>
+        <thead><tr><th>用户ID</th><th>用户名</th><th>邮箱</th><th>会员类型</th><th>开通时间</th><th>到期时间</th><th>自动续费</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+            <tr><td>U10001</td><td>john_doe</td><td>john@gmail.com</td><td><span class="tag tag-info">终身会员</span></td><td>2025-01-01</td><td>永久</td><td>-</td><td><span class="tag tag-success">有效</span></td><td><button class="btn btn-sm btn-link">查看</button></td></tr>
+            <tr><td>U10002</td><td>jane_smith</td><td>jane@gmail.com</td><td><span class="tag tag-warning">年会员</span></td><td>2025-01-05</td><td>2026-01-05</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><span class="tag tag-success">有效</span></td><td><button class="btn btn-sm btn-link">查看</button></td></tr>
+            <tr><td>U10003</td><td>mike_w</td><td>mike@outlook.com</td><td><span class="tag tag-default">月会员</span></td><td>2024-12-10</td><td>2025-01-10</td><td><label class="switch"><input type="checkbox"><span class="slider"></span></label></td><td><span class="tag tag-danger">已过期</span></td><td><button class="btn btn-sm btn-link">查看</button></td></tr>
+            <tr><td>U10004</td><td>sarah_l</td><td>sarah@yahoo.com</td><td><span class="tag tag-default">周会员</span></td><td>2025-01-10</td><td>2025-01-17</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><span class="tag tag-success">有效</span></td><td><button class="btn btn-sm btn-link">查看</button></td></tr>
+            <tr><td>U10005</td><td>bob_k</td><td>bob@gmail.com</td><td><span class="tag tag-warning">年会员</span></td><td>2024-06-15</td><td>2025-06-15</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><span class="tag tag-success">有效</span></td><td><button class="btn btn-sm btn-link">查看</button></td></tr>
+        </tbody>
+    </table></div>
+    <div class="table-pagination"><div class="pagination-info">共 892 条记录，第 1/90 页</div><div class="pagination-btns"><button><i class="fas fa-chevron-left"></i></button><button class="active">1</button><button>2</button><button>3</button><button>4</button><button>5</button><button><i class="fas fa-chevron-right"></i></button></div></div>
+    </div></div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>短剧列表</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="page-body">
+    <div class="page-header"><h2>短剧列表</h2><div class="page-header-actions"><button class="btn btn-primary" onclick="openModal()"><i class="fas fa-plus"></i> 新增短剧</button></div></div>
+    <div class="filter-bar">
+        <div class="filter-group"><label>短剧名称：</label><input class="form-control" placeholder="请输入" style="width:160px"></div>
+        <div class="filter-group"><label>分类：</label><select class="form-control" style="width:120px"><option>全部</option><option>男频</option><option>女频</option><option>古代</option><option>现代</option><option>都市</option></select></div>
+        <div class="filter-group"><label>状态：</label><select class="form-control" style="width:120px"><option>全部</option><option>已上架</option><option>已下架</option></select></div>
+        <button class="btn btn-primary btn-sm"><i class="fas fa-search"></i> 搜索</button>
+        <button class="btn btn-secondary btn-sm"><i class="fas fa-redo"></i> 重置</button>
+    </div>
+    <div class="card"><div class="card-body"><div class="table-wrapper"><table>
+        <thead><tr><th>短剧ID</th><th>封面</th><th>短剧名称</th><th>分类</th><th>标签</th><th>总集数</th><th>播放量</th><th>收藏数</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+            <tr>
+                <td>D001</td>
+                <td><div style="width:60px;height:80px;background:linear-gradient(135deg,#6366f1,#818cf8);border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px">封面</div></td>
+                <td>霸道总裁爱上我</td>
+                <td><span class="tag tag-info">女频</span></td>
+                <td><span class="tag tag-warning" style="margin-right:4px">热播</span><span class="tag tag-danger">甜宠</span></td>
+                <td>80</td>
+                <td>1,860,000</td>
+                <td>12,500</td>
+                <td><span class="tag tag-success">已上架</span></td>
+                <td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--warning)">下架</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td>
+            </tr>
+            <tr>
+                <td>D002</td>
+                <td><div style="width:60px;height:80px;background:linear-gradient(135deg,#22c55e,#4ade80);border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px">封面</div></td>
+                <td>穿越时空的爱恋</td>
+                <td><span class="tag tag-info">古代</span></td>
+                <td><span class="tag tag-success" style="margin-right:4px">新上线</span><span class="tag tag-info">精品剧</span></td>
+                <td>60</td>
+                <td>1,520,000</td>
+                <td>9,800</td>
+                <td><span class="tag tag-success">已上架</span></td>
+                <td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--warning)">下架</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td>
+            </tr>
+            <tr>
+                <td>D003</td>
+                <td><div style="width:60px;height:80px;background:linear-gradient(135deg,#f59e0b,#fbbf24);border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px">封面</div></td>
+                <td>重生之路</td>
+                <td><span class="tag tag-info">男频</span></td>
+                <td><span class="tag tag-info" style="margin-right:4px">逆袭</span><span class="tag tag-warning">热播</span></td>
+                <td>100</td>
+                <td>1,380,000</td>
+                <td>8,200</td>
+                <td><span class="tag tag-success">已上架</span></td>
+                <td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--warning)">下架</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td>
+            </tr>
+            <tr>
+                <td>D004</td>
+                <td><div style="width:60px;height:80px;background:linear-gradient(135deg,#ef4444,#f87171);border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px">封面</div></td>
+                <td>豪门恩怨</td>
+                <td><span class="tag tag-info">都市</span></td>
+                <td><span class="tag tag-default">虐恋</span></td>
+                <td>70</td>
+                <td>1,250,000</td>
+                <td>7,600</td>
+                <td><span class="tag tag-danger">已下架</span></td>
+                <td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--success)">上架</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td>
+            </tr>
+        </tbody>
+    </table></div>
+    <div class="table-pagination"><div class="pagination-info">共 86 条记录，第 1/9 页</div><div class="pagination-btns"><button><i class="fas fa-chevron-left"></i></button><button class="active">1</button><button>2</button><button>3</button><button>4</button><button>5</button><button><i class="fas fa-chevron-right"></i></button></div></div>
+    </div></div>
+
+    <div class="modal-overlay" id="modalOverlay"><div class="modal">
+        <div class="modal-header"><h3>新增短剧</h3><button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <div class="form-group"><label>短剧名称</label><input class="form-control" placeholder="请输入短剧名称"></div>
+            <div class="form-row"><div class="form-group"><label>分类</label><select class="form-control"><option>男频</option><option>女频</option><option>古代</option><option>现代</option><option>都市</option></select></div><div class="form-group"><label>标签（多选）</label><select class="form-control" multiple style="min-height:80px"><option>精品剧</option><option>热播</option><option>新上线</option><option>甜宠</option><option>虐恋</option><option>逆袭</option><option>复仇</option></select></div></div>
+            <div class="form-group"><label>封面图片</label><div class="upload-area"><i class="fas fa-cloud-upload-alt"></i><p>点击或拖拽上传封面</p><p style="color:var(--text-light);font-size:12px">建议尺寸: 300x400px，支持 JPG/PNG</p></div></div>
+            <div class="form-group"><label>短剧简介</label><textarea class="form-control" placeholder="请输入短剧简介"></textarea></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="closeModal()">确认</button></div>
+    </div></div>
+    <script>function openModal(){document.getElementById('modalOverlay').classList.add('show')}function closeModal(){document.getElementById('modalOverlay').classList.remove('show')}</script>
+</body>
+</html>

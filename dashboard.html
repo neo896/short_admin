@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据看板</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="page-body">
+    <div class="page-header">
+        <h2>数据看板</h2>
+        <div class="page-header-actions">
+            <div class="time-tabs">
+                <button class="time-tab active">今日</button>
+                <button class="time-tab">本周</button>
+                <button class="time-tab">本月</button>
+                <button class="time-tab">本年</button>
+            </div>
+        </div>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon purple"><i class="fas fa-users"></i></div>
+            <div class="stat-info"><h3>128,560</h3><p>用户总数</p><div class="trend up"><i class="fas fa-arrow-up"></i> 12.5% 较上周</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon blue"><i class="fas fa-user-clock"></i></div>
+            <div class="stat-info"><h3>23,480</h3><p>DAU 日活用户</p><div class="trend up"><i class="fas fa-arrow-up"></i> 8.3% 较昨日</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon green"><i class="fas fa-dollar-sign"></i></div>
+            <div class="stat-info"><h3>$52,340</h3><p>充值总金额</p><div class="trend up"><i class="fas fa-arrow-up"></i> 15.2% 较上周</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon orange"><i class="fas fa-crown"></i></div>
+            <div class="stat-info"><h3>8,920</h3><p>订阅会员数</p><div class="trend up"><i class="fas fa-arrow-up"></i> 6.7% 较上周</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon cyan"><i class="fas fa-play"></i></div>
+            <div class="stat-info"><h3>1,256,000</h3><p>短剧播放总量</p><div class="trend up"><i class="fas fa-arrow-up"></i> 22.1% 较上周</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon red"><i class="fas fa-shopping-cart"></i></div>
+            <div class="stat-info"><h3>15,680</h3><p>订单总量</p><div class="trend down"><i class="fas fa-arrow-down"></i> 3.2% 较上周</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon purple"><i class="fas fa-chart-line"></i></div>
+            <div class="stat-info"><h3>$5.87</h3><p>ARPPU 付费用户均消费</p><div class="trend up"><i class="fas fa-arrow-up"></i> 2.1%</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon blue"><i class="fas fa-chart-bar"></i></div>
+            <div class="stat-info"><h3>$0.41</h3><p>ARPU 全用户均消费</p><div class="trend up"><i class="fas fa-arrow-up"></i> 1.8%</div></div>
+        </div>
+    </div>
+    <div class="chart-grid">
+        <div class="card">
+            <div class="card-header"><h3>用户增长趋势</h3></div>
+            <div class="card-body"><div class="chart-container"><canvas id="chartUsers"></canvas></div></div>
+        </div>
+        <div class="card">
+            <div class="card-header"><h3>收入趋势</h3></div>
+            <div class="card-body"><div class="chart-container"><canvas id="chartRevenue"></canvas></div></div>
+        </div>
+        <div class="card">
+            <div class="card-header"><h3>付费数据分布</h3></div>
+            <div class="card-body"><div class="chart-container"><canvas id="chartPayment"></canvas></div></div>
+        </div>
+        <div class="card">
+            <div class="card-header"><h3>热门短剧 TOP10 播放量</h3></div>
+            <div class="card-body"><div class="chart-container"><canvas id="chartTopDrama"></canvas></div></div>
+        </div>
+    </div>
+    <script>
+    const months = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+    const chartOpts = { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 16, font: { size: 12 } } } }, scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } } };
+    const pieOpts = { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 16, font: { size: 12 } } } } };
+
+    new Chart(document.getElementById('chartUsers'), { type: 'line', data: { labels: months, datasets: [
+        { label: '新增用户', data: [4200,5100,4800,6200,7500,8100,9200,8800,10500,11200,12800,13500], borderColor: '#6366f1', backgroundColor: 'rgba(99,102,241,0.1)', fill: true, tension: 0.4 },
+        { label: 'DAU', data: [8500,9200,8800,11000,13500,15200,17800,16500,19200,20100,22500,23480], borderColor: '#22c55e', backgroundColor: 'rgba(34,197,94,0.1)', fill: true, tension: 0.4 }
+    ]}, options: chartOpts });
+
+    new Chart(document.getElementById('chartRevenue'), { type: 'bar', data: { labels: months, datasets: [
+        { label: '充值金额', data: [18000,22000,19500,28000,32000,35000,41000,38000,45000,48000,50000,52340], backgroundColor: '#6366f1', borderRadius: 4 },
+        { label: '订阅金额', data: [8000,9500,8800,12000,15000,16500,19000,17500,21000,23000,25000,26800], backgroundColor: '#22c55e', borderRadius: 4 }
+    ]}, options: chartOpts });
+
+    new Chart(document.getElementById('chartPayment'), { type: 'doughnut', data: { labels: ['Apple Pay','Google Pay','Visa','MasterCard','JCB'], datasets: [{ data: [35,28,20,12,5], backgroundColor: ['#6366f1','#22c55e','#3b82f6','#f59e0b','#ef4444'] }] }, options: pieOpts });
+
+    new Chart(document.getElementById('chartTopDrama'), { type: 'bar', data: { labels: ['霸道总裁','穿越时空','重生之路','豪门恩怨','甜蜜暴击','逆袭人生','都市传说','古代奇缘','校园风云','暗夜追踪'], datasets: [{ label: '播放量(万)', data: [186,152,138,125,118,105,98,92,87,81], backgroundColor: '#818cf8', borderRadius: 4 }] }, options: { ...chartOpts, indexAxis: 'y' } });
+
+    document.querySelectorAll('.time-tab').forEach(t => t.addEventListener('click', () => { document.querySelectorAll('.time-tab').forEach(b => b.classList.remove('active')); t.classList.add('active'); }));
+    </script>
+</body>
+</html>

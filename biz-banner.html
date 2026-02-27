@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banner管理</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="page-body">
+    <div class="page-header"><h2>Banner管理</h2><div class="page-header-actions"><button class="btn btn-primary" onclick="openModal()"><i class="fas fa-plus"></i> 新增Banner</button></div></div>
+    <div class="card"><div class="card-body"><div class="table-wrapper"><table>
+        <thead><tr><th>排序</th><th>Banner图片</th><th>标题</th><th>关联短剧</th><th>展示终端</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td><div style="width:120px;height:60px;background:linear-gradient(135deg,#6366f1,#818cf8);border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px">Banner 1</div></td><td>霸道总裁热播中</td><td>霸道总裁爱上我</td><td><span class="tag tag-info">全部</span></td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link">上移</button><button class="btn btn-sm btn-link">下移</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+            <tr><td>2</td><td><div style="width:120px;height:60px;background:linear-gradient(135deg,#22c55e,#4ade80);border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px">Banner 2</div></td><td>新剧上线</td><td>穿越时空的爱恋</td><td><span class="tag tag-info">全部</span></td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link">上移</button><button class="btn btn-sm btn-link">下移</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+            <tr><td>3</td><td><div style="width:120px;height:60px;background:linear-gradient(135deg,#f59e0b,#fbbf24);border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px">Banner 3</div></td><td>充值优惠活动</td><td>-</td><td><span class="tag tag-warning">iOS</span></td><td><label class="switch"><input type="checkbox"><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link">上移</button><button class="btn btn-sm btn-link">下移</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+            <tr><td>4</td><td><div style="width:120px;height:60px;background:linear-gradient(135deg,#ef4444,#f87171);border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px">Banner 4</div></td><td>限时特惠</td><td>重生之路</td><td><span class="tag tag-success">Android</span></td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link">上移</button><button class="btn btn-sm btn-link">下移</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+        </tbody>
+    </table></div></div></div>
+
+    <div class="modal-overlay" id="modalOverlay"><div class="modal">
+        <div class="modal-header"><h3>新增Banner</h3><button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <div class="form-group"><label>Banner标题</label><input class="form-control" placeholder="请输入标题"></div>
+            <div class="form-group"><label>Banner图片</label><div class="upload-area"><i class="fas fa-cloud-upload-alt"></i><p>点击或拖拽上传图片</p><p style="color:var(--text-light);font-size:12px">建议尺寸: 750x340px，支持 JPG/PNG</p></div></div>
+            <div class="form-row"><div class="form-group"><label>关联短剧</label><select class="form-control"><option>请选择短剧</option><option>霸道总裁爱上我</option><option>穿越时空的爱恋</option><option>重生之路</option></select></div>
+            <div class="form-group"><label>展示终端</label><select class="form-control"><option>全部</option><option>iOS</option><option>Android</option></select></div></div>
+            <div class="form-group"><label>排序</label><input class="form-control" type="number" value="1"></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="closeModal()">确认</button></div>
+    </div></div>
+    <script>function openModal(){document.getElementById('modalOverlay').classList.add('show')}function closeModal(){document.getElementById('modalOverlay').classList.remove('show')}</script>
+</body>
+</html>

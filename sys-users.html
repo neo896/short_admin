@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户管理</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="page-body">
+    <div class="page-header"><h2>系统用户管理</h2><div class="page-header-actions"><button class="btn btn-primary" onclick="openModal()"><i class="fas fa-plus"></i> 新增用户</button></div></div>
+    <div class="filter-bar">
+        <div class="filter-group"><label>用户名：</label><input class="form-control" placeholder="请输入用户名" style="width:160px"></div>
+        <div class="filter-group"><label>角色：</label><select class="form-control" style="width:140px"><option>全部</option><option>超级管理员</option><option>内容管理员</option><option>财务管理员</option></select></div>
+        <button class="btn btn-primary btn-sm"><i class="fas fa-search"></i> 搜索</button>
+        <button class="btn btn-secondary btn-sm"><i class="fas fa-redo"></i> 重置</button>
+    </div>
+    <div class="card"><div class="card-body"><div class="table-wrapper"><table>
+        <thead><tr><th>ID</th><th>用户名</th><th>角色</th><th>邮箱</th><th>状态</th><th>创建时间</th><th>操作</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td>admin</td><td><span class="tag tag-success">超级管理员</span></td><td>admin@shortdrama.com</td><td><span class="tag tag-success">启用</span></td><td>2024-12-01</td><td><button class="btn btn-sm btn-link">编辑</button></td></tr>
+            <tr><td>2</td><td>editor01</td><td><span class="tag tag-info">内容管理员</span></td><td>editor@shortdrama.com</td><td><span class="tag tag-success">启用</span></td><td>2025-01-05</td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+            <tr><td>3</td><td>finance01</td><td><span class="tag tag-warning">财务管理员</span></td><td>finance@shortdrama.com</td><td><span class="tag tag-success">启用</span></td><td>2025-01-08</td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+            <tr><td>4</td><td>ops01</td><td><span class="tag tag-default">运营人员</span></td><td>ops@shortdrama.com</td><td><span class="tag tag-danger">禁用</span></td><td>2025-01-10</td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+        </tbody>
+    </table></div>
+    <div class="table-pagination"><div class="pagination-info">共 4 条记录，第 1/1 页</div><div class="pagination-btns"><button><i class="fas fa-chevron-left"></i></button><button class="active">1</button><button><i class="fas fa-chevron-right"></i></button></div></div>
+    </div></div>
+
+    <div class="modal-overlay" id="modalOverlay"><div class="modal">
+        <div class="modal-header"><h3>新增用户</h3><button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <div class="form-row"><div class="form-group"><label>用户名</label><input class="form-control" placeholder="请输入用户名"></div><div class="form-group"><label>密码</label><input class="form-control" type="password" placeholder="请输入密码"></div></div>
+            <div class="form-row"><div class="form-group"><label>邮箱</label><input class="form-control" placeholder="请输入邮箱"></div><div class="form-group"><label>角色</label><select class="form-control"><option>内容管理员</option><option>财务管理员</option><option>运营人员</option></select></div></div>
+            <div class="form-group"><label>状态</label><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="closeModal()">确认</button></div>
+    </div></div>
+    <script>function openModal(){document.getElementById('modalOverlay').classList.add('show')}function closeModal(){document.getElementById('modalOverlay').classList.remove('show')}</script>
+</body>
+</html>

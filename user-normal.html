@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>普通用户管理</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="page-body">
+    <div class="page-header"><h2>普通用户管理</h2></div>
+    <div class="filter-bar">
+        <div class="filter-group"><label>用户ID：</label><input class="form-control" placeholder="请输入" style="width:140px"></div>
+        <div class="filter-group"><label>注册方式：</label><select class="form-control" style="width:130px"><option>全部</option><option>Google</option><option>Facebook</option></select></div>
+        <div class="filter-group"><label>注册时间：</label><input class="form-control" type="date" style="width:140px"><span style="color:var(--text-light)">-</span><input class="form-control" type="date" style="width:140px"></div>
+        <button class="btn btn-primary btn-sm"><i class="fas fa-search"></i> 搜索</button>
+        <button class="btn btn-secondary btn-sm"><i class="fas fa-redo"></i> 重置</button>
+    </div>
+    <div class="card"><div class="card-body"><div class="table-wrapper"><table>
+        <thead><tr><th>用户ID</th><th>昵称</th><th>邮箱</th><th>注册方式</th><th>金币余额</th><th>奖励币余额</th><th>注册时间</th><th>最后登录</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+            <tr><td>U20001</td><td>Alex</td><td>alex@gmail.com</td><td><i class="fab fa-google" style="color:#ea4335"></i> Google</td><td>150</td><td>80</td><td>2025-01-02</td><td>2025-01-15</td><td><span class="tag tag-success">正常</span></td><td><button class="btn btn-sm btn-link">查看</button><button class="btn btn-sm btn-link" style="color:var(--danger)">封禁</button></td></tr>
+            <tr><td>U20002</td><td>Emma</td><td>emma@fb.com</td><td><i class="fab fa-facebook" style="color:#1877f2"></i> Facebook</td><td>320</td><td>45</td><td>2025-01-03</td><td>2025-01-14</td><td><span class="tag tag-success">正常</span></td><td><button class="btn btn-sm btn-link">查看</button><button class="btn btn-sm btn-link" style="color:var(--danger)">封禁</button></td></tr>
+            <tr><td>U20003</td><td>Chris</td><td>chris@gmail.com</td><td><i class="fab fa-google" style="color:#ea4335"></i> Google</td><td>0</td><td>200</td><td>2025-01-05</td><td>2025-01-15</td><td><span class="tag tag-success">正常</span></td><td><button class="btn btn-sm btn-link">查看</button><button class="btn btn-sm btn-link" style="color:var(--danger)">封禁</button></td></tr>
+            <tr><td>U20004</td><td>Diana</td><td>diana@outlook.com</td><td><i class="fab fa-google" style="color:#ea4335"></i> Google</td><td>50</td><td>10</td><td>2024-12-20</td><td>2025-01-10</td><td><span class="tag tag-danger">已封禁</span></td><td><button class="btn btn-sm btn-link">查看</button><button class="btn btn-sm btn-link" style="color:var(--success)">解封</button></td></tr>
+            <tr><td>U20005</td><td>Frank</td><td>frank@gmail.com</td><td><i class="fab fa-google" style="color:#ea4335"></i> Google</td><td>500</td><td>120</td><td>2024-11-15</td><td>2025-01-15</td><td><span class="tag tag-success">正常</span></td><td><button class="btn btn-sm btn-link">查看</button><button class="btn btn-sm btn-link" style="color:var(--danger)">封禁</button></td></tr>
+        </tbody>
+    </table></div>
+    <div class="table-pagination"><div class="pagination-info">共 12,856 条记录，第 1/1286 页</div><div class="pagination-btns"><button><i class="fas fa-chevron-left"></i></button><button class="active">1</button><button>2</button><button>3</button><button>4</button><button>5</button><button><i class="fas fa-chevron-right"></i></button></div></div>
+    </div></div>
+</body>
+</html>

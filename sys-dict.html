@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公用字典表</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="page-body">
+    <div class="page-header"><h2>公用字典表</h2><div class="page-header-actions"><button class="btn btn-primary" onclick="openModal()"><i class="fas fa-plus"></i> 新增字典</button></div></div>
+    <div class="card"><div class="card-body"><div class="table-wrapper"><table>
+        <thead><tr><th>字典编码</th><th>字典名称</th><th>字典值</th><th>排序</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+            <tr><td>PAY_METHOD</td><td>支付方式</td><td>Apple Pay / Google Pay / Visa / Master / JCB</td><td>1</td><td><span class="tag tag-success">启用</span></td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+            <tr><td>DRAMA_CATEGORY</td><td>短剧分类</td><td>男频 / 女频 / 古代 / 现代 / 都市</td><td>2</td><td><span class="tag tag-success">启用</span></td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+            <tr><td>ORDER_STATUS</td><td>订单状态</td><td>待支付 / 已支付 / 已取消 / 已退款</td><td>3</td><td><span class="tag tag-success">启用</span></td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+            <tr><td>VIP_TYPE</td><td>会员类型</td><td>周会员 / 月会员 / 年会员 / 终身会员</td><td>4</td><td><span class="tag tag-success">启用</span></td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+            <tr><td>USER_STATUS</td><td>用户状态</td><td>正常 / 已封禁 / 已注销</td><td>5</td><td><span class="tag tag-success">启用</span></td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+        </tbody>
+    </table></div>
+    <div class="table-pagination"><div class="pagination-info">共 5 条记录，第 1/1 页</div><div class="pagination-btns"><button><i class="fas fa-chevron-left"></i></button><button class="active">1</button><button><i class="fas fa-chevron-right"></i></button></div></div>
+    </div></div>
+
+    <div class="modal-overlay" id="modalOverlay"><div class="modal">
+        <div class="modal-header"><h3>新增字典</h3><button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <div class="form-row"><div class="form-group"><label>字典编码</label><input class="form-control" placeholder="如 PAY_METHOD"></div><div class="form-group"><label>字典名称</label><input class="form-control" placeholder="如 支付方式"></div></div>
+            <div class="form-group"><label>字典值（逗号分隔）</label><input class="form-control" placeholder="值1, 值2, 值3"></div>
+            <div class="form-group"><label>排序</label><input class="form-control" type="number" value="1"></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="closeModal()">确认</button></div>
+    </div></div>
+    <script>function openModal(){document.getElementById('modalOverlay').classList.add('show')}function closeModal(){document.getElementById('modalOverlay').classList.remove('show')}</script>
+</body>
+</html>

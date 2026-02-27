@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>短剧上传</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="page-body">
+    <div class="page-header"><h2>短剧上传</h2></div>
+
+    <div class="card">
+        <div class="card-header"><h3>选择短剧</h3></div>
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group"><label>目标短剧</label><select class="form-control"><option>请选择短剧</option><option>霸道总裁爱上我 (D001)</option><option>穿越时空的爱恋 (D002)</option><option>重生之路 (D003)</option><option>豪门恩怨 (D004)</option></select></div>
+                <div class="form-group"><label>上传清晰度</label><select class="form-control"><option>1080p（自动压缩720p）</option><option>仅1080p</option></select></div>
+            </div>
+            <p style="font-size:12px;color:var(--text-light)">上传1080p清晰度短剧，系统将自动压缩生成720p版本</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><h3>上传剧集</h3><div><button class="btn btn-primary btn-sm"><i class="fas fa-upload"></i> 批量上传</button></div></div>
+        <div class="card-body">
+            <div class="upload-area" style="margin-bottom:20px">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>点击或拖拽视频文件到此处上传</p>
+                <p style="color:var(--text-light);font-size:12px">支持 MP4/MOV 格式，单集最大 500MB，支持批量上传</p>
+            </div>
+
+            <div class="table-wrapper"><table>
+                <thead><tr><th>集数</th><th>文件名</th><th>大小</th><th>时长</th><th>1080p</th><th>720p</th><th>状态</th><th>操作</th></tr></thead>
+                <tbody>
+                    <tr><td>第1集</td><td>ep01_boss_love.mp4</td><td>128MB</td><td>03:25</td><td><span class="tag tag-success">已完成</span></td><td><span class="tag tag-success">已完成</span></td><td><span class="tag tag-success">已上传</span></td><td><button class="btn btn-sm btn-link">预览</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+                    <tr><td>第2集</td><td>ep02_boss_love.mp4</td><td>135MB</td><td>03:40</td><td><span class="tag tag-success">已完成</span></td><td><span class="tag tag-success">已完成</span></td><td><span class="tag tag-success">已上传</span></td><td><button class="btn btn-sm btn-link">预览</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+                    <tr><td>第3集</td><td>ep03_boss_love.mp4</td><td>142MB</td><td>03:55</td><td><span class="tag tag-success">已完成</span></td><td><span class="tag tag-info">压缩中</span></td><td><span class="tag tag-warning">处理中</span></td><td><button class="btn btn-sm btn-link">预览</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+                    <tr><td>第4集</td><td>ep04_boss_love.mp4</td><td>130MB</td><td>03:30</td><td>
+                        <div style="background:#e2e8f0;border-radius:4px;height:6px;width:100px"><div style="background:var(--primary);border-radius:4px;height:6px;width:65%"></div></div>
+                        <span style="font-size:11px;color:var(--text-light)">65%</span>
+                    </td><td><span class="tag tag-default">等待中</span></td><td><span class="tag tag-warning">上传中</span></td><td><button class="btn btn-sm btn-link" style="color:var(--danger)">取消</button></td></tr>
+                    <tr><td>第5集</td><td>ep05_boss_love.mp4</td><td>138MB</td><td>03:48</td><td><span class="tag tag-default">等待中</span></td><td><span class="tag tag-default">等待中</span></td><td><span class="tag tag-default">排队中</span></td><td><button class="btn btn-sm btn-link" style="color:var(--danger)">取消</button></td></tr>
+                </tbody>
+            </table></div>
+        </div>
+    </div>
+</body>
+</html>

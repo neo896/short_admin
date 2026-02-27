@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>封禁操作</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="page-body">
+    <div class="page-header"><h2>封禁操作</h2></div>
+    <div class="filter-bar">
+        <div class="filter-group"><label>用户ID：</label><input class="form-control" placeholder="请输入" style="width:140px"></div>
+        <div class="filter-group"><label>封禁状态：</label><select class="form-control" style="width:120px"><option>全部</option><option>已封禁</option><option>已解封</option></select></div>
+        <button class="btn btn-primary btn-sm"><i class="fas fa-search"></i> 搜索</button>
+        <button class="btn btn-secondary btn-sm"><i class="fas fa-redo"></i> 重置</button>
+    </div>
+    <div class="card"><div class="card-body"><div class="table-wrapper"><table>
+        <thead><tr><th>用户ID</th><th>昵称</th><th>封禁原因</th><th>封禁时间</th><th>操作人</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+            <tr><td>U20004</td><td>Diana</td><td>发布违规内容</td><td>2025-01-10 14:30</td><td>admin</td><td><span class="tag tag-danger">已封禁</span></td><td><button class="btn btn-sm btn-success">解封</button></td></tr>
+            <tr><td>U20088</td><td>Tom</td><td>恶意刷币</td><td>2025-01-08 09:15</td><td>admin</td><td><span class="tag tag-danger">已封禁</span></td><td><button class="btn btn-sm btn-success">解封</button></td></tr>
+            <tr><td>U20156</td><td>Lucy</td><td>账号异常登录</td><td>2025-01-05 16:40</td><td>editor01</td><td><span class="tag tag-default">已解封</span></td><td><button class="btn btn-sm btn-danger">封禁</button></td></tr>
+            <tr><td>U20203</td><td>Kevin</td><td>多次恶意举报</td><td>2025-01-03 11:20</td><td>admin</td><td><span class="tag tag-danger">已封禁</span></td><td><button class="btn btn-sm btn-success">解封</button></td></tr>
+            <tr><td>U20310</td><td>Amy</td><td>使用外挂工具</td><td>2024-12-28 08:50</td><td>admin</td><td><span class="tag tag-default">已解封</span></td><td><button class="btn btn-sm btn-danger">封禁</button></td></tr>
+        </tbody>
+    </table></div>
+    <div class="table-pagination"><div class="pagination-info">共 23 条记录，第 1/3 页</div><div class="pagination-btns"><button><i class="fas fa-chevron-left"></i></button><button class="active">1</button><button>2</button><button>3</button><button><i class="fas fa-chevron-right"></i></button></div></div>
+    </div></div>
+</body>
+</html>

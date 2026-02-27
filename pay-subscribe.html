@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>订阅会员配置</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="page-body">
+    <div class="page-header"><h2>订阅会员配置</h2><div class="page-header-actions"><button class="btn btn-primary" onclick="openModal()"><i class="fas fa-plus"></i> 新增类型</button></div></div>
+    <div class="card"><div class="card-body"><div class="table-wrapper"><table>
+        <thead><tr><th>会员类型</th><th>价格(USD)</th><th>有效期</th><th>权益描述</th><th>自动续费</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+            <tr><td><span class="tag tag-info">终身会员</span></td><td>$79.99</td><td>永久</td><td>解锁平台全部短剧，无剧集限制</td><td>-</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">编辑</button></td></tr>
+            <tr><td><span class="tag tag-warning">年会员</span></td><td>$39.99</td><td>365天</td><td>解锁平台全部短剧，无剧集限制</td><td>默认开启</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">编辑</button></td></tr>
+            <tr><td><span class="tag tag-default">月会员</span></td><td>$5.99</td><td>30天</td><td>解锁平台全部短剧，无剧集限制</td><td>默认开启</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">编辑</button></td></tr>
+            <tr><td><span class="tag tag-default">周会员</span></td><td>$1.99</td><td>7天</td><td>解锁平台全部短剧，无剧集限制</td><td>默认开启</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">编辑</button></td></tr>
+        </tbody>
+    </table></div></div></div>
+
+    <div class="card">
+        <div class="card-header"><h3>续费提醒配置</h3></div>
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group"><label>到期前提醒天数</label><input class="form-control" type="number" value="7"></div>
+                <div class="form-group"><label>提醒方式</label><select class="form-control"><option>APP消息通知</option><option>邮件通知</option><option>全部</option></select></div>
+            </div>
+            <p style="font-size:12px;color:var(--text-light);margin-bottom:16px">说明：自动续费规则已写入用户注册协议中，到期前将通过选定方式通知用户</p>
+            <button class="btn btn-primary"><i class="fas fa-save"></i> 保存配置</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay"><div class="modal">
+        <div class="modal-header"><h3>新增会员类型</h3><button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <div class="form-group"><label>会员类型名称</label><input class="form-control" placeholder="如 月会员"></div>
+            <div class="form-row"><div class="form-group"><label>价格 (USD)</label><input class="form-control" type="number" placeholder="如 5.99"></div><div class="form-group"><label>有效期（天）</label><input class="form-control" type="number" placeholder="如 30，0为永久"></div></div>
+            <div class="form-group"><label>权益描述</label><textarea class="form-control" placeholder="请输入权益描述"></textarea></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="closeModal()">确认</button></div>
+    </div></div>
+    <script>function openModal(){document.getElementById('modalOverlay').classList.add('show')}function closeModal(){document.getElementById('modalOverlay').classList.remove('show')}</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>消息管理</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="page-body">
+    <div class="page-header"><h2>消息管理</h2><div class="page-header-actions"><button class="btn btn-primary" onclick="openModal()"><i class="fas fa-plus"></i> 创建消息</button></div></div>
+    <div class="filter-bar">
+        <div class="filter-group"><label>消息类型：</label><select class="form-control" style="width:130px"><option>全部</option><option>站内消息</option><option>推送消息</option></select></div>
+        <div class="filter-group"><label>状态：</label><select class="form-control" style="width:120px"><option>全部</option><option>已发送</option><option>待发送</option><option>草稿</option></select></div>
+        <button class="btn btn-primary btn-sm"><i class="fas fa-search"></i> 搜索</button>
+        <button class="btn btn-secondary btn-sm"><i class="fas fa-redo"></i> 重置</button>
+    </div>
+    <div class="card"><div class="card-body"><div class="table-wrapper"><table>
+        <thead><tr><th>消息ID</th><th>标题</th><th>消息类型</th><th>推送类型</th><th>目标用户</th><th>发送时间</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+            <tr><td>M001</td><td>新年充值优惠活动</td><td><span class="tag tag-info">推送消息</span></td><td><span class="tag tag-warning">系统消息</span></td><td>全部用户</td><td>2025-01-15 10:00</td><td><span class="tag tag-success">已发送</span></td><td><button class="btn btn-sm btn-link">查看</button></td></tr>
+            <tr><td>M002</td><td>您的订阅即将到期</td><td><span class="tag tag-info">推送消息</span></td><td><span class="tag tag-default">订阅提醒</span></td><td>到期会员</td><td>2025-01-15 09:00</td><td><span class="tag tag-success">已发送</span></td><td><button class="btn btn-sm btn-link">查看</button></td></tr>
+            <tr><td>M003</td><td>充值成功通知</td><td><span class="tag tag-success">站内消息</span></td><td><span class="tag tag-info">充值成功</span></td><td>充值用户</td><td>自动触发</td><td><span class="tag tag-success">已发送</span></td><td><button class="btn btn-sm btn-link">查看</button></td></tr>
+            <tr><td>M004</td><td>春节特别活动预告</td><td><span class="tag tag-info">推送消息</span></td><td><span class="tag tag-warning">系统消息</span></td><td>全部用户</td><td>2025-01-20 10:00</td><td><span class="tag tag-warning">待发送</span></td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--danger)">取消</button></td></tr>
+            <tr><td>M005</td><td>新剧上线通知</td><td><span class="tag tag-info">推送消息</span></td><td><span class="tag tag-warning">系统消息</span></td><td>全部用户</td><td>-</td><td><span class="tag tag-default">草稿</span></td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+        </tbody>
+    </table></div>
+    <div class="table-pagination"><div class="pagination-info">共 35 条记录，第 1/4 页</div><div class="pagination-btns"><button><i class="fas fa-chevron-left"></i></button><button class="active">1</button><button>2</button><button>3</button><button>4</button><button><i class="fas fa-chevron-right"></i></button></div></div>
+    </div></div>
+
+    <div class="modal-overlay" id="modalOverlay"><div class="modal">
+        <div class="modal-header"><h3>创建消息</h3><button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <div class="form-group"><label>消息标题</label><input class="form-control" placeholder="请输入消息标题"></div>
+            <div class="form-row">
+                <div class="form-group"><label>消息类型</label><select class="form-control"><option>站内消息</option><option>推送消息</option></select></div>
+                <div class="form-group"><label>推送类型</label><select class="form-control"><option>系统消息</option><option>充值成功</option><option>订阅成功</option><option>订单状态</option></select></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>目标用户</label><select class="form-control"><option>全部用户</option><option>订阅会员</option><option>到期会员</option><option>指定用户</option></select></div>
+                <div class="form-group"><label>发送时间</label><input class="form-control" type="datetime-local"></div>
+            </div>
+            <div class="form-group"><label>消息内容</label><textarea class="form-control" placeholder="请输入消息内容" style="min-height:120px"></textarea></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">存为草稿</button><button class="btn btn-primary" onclick="closeModal()">确认发送</button></div>
+    </div></div>
+    <script>function openModal(){document.getElementById('modalOverlay').classList.add('show')}function closeModal(){document.getElementById('modalOverlay').classList.remove('show')}</script>
+</body>
+</html>

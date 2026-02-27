@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>标签管理</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="page-body">
+    <div class="page-header"><h2>标签管理</h2><div class="page-header-actions"><button class="btn btn-primary" onclick="openModal()"><i class="fas fa-plus"></i> 新增标签</button></div></div>
+    <div class="card"><div class="card-body">
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">标签用于短剧的精细化分类和推荐，一部短剧可关联多个标签</p>
+        <div class="table-wrapper"><table>
+        <thead><tr><th>标签ID</th><th>标签名称</th><th>关联短剧数</th><th>创建时间</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+            <tr><td>T001</td><td><span class="tag tag-info">精品剧</span></td><td>12</td><td>2024-12-01</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+            <tr><td>T002</td><td><span class="tag tag-warning">热播</span></td><td>8</td><td>2024-12-01</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+            <tr><td>T003</td><td><span class="tag tag-success">新上线</span></td><td>5</td><td>2024-12-05</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+            <tr><td>T004</td><td><span class="tag tag-danger">甜宠</span></td><td>18</td><td>2024-12-10</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+            <tr><td>T005</td><td><span class="tag tag-default">虐恋</span></td><td>10</td><td>2024-12-15</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+            <tr><td>T006</td><td><span class="tag tag-info">逆袭</span></td><td>14</td><td>2025-01-02</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+            <tr><td>T007</td><td><span class="tag tag-warning">复仇</span></td><td>9</td><td>2025-01-05</td><td><label class="switch"><input type="checkbox"><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+        </tbody>
+    </table></div></div></div>
+
+    <div class="modal-overlay" id="modalOverlay"><div class="modal">
+        <div class="modal-header"><h3>新增标签</h3><button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <div class="form-group"><label>标签名称</label><input class="form-control" placeholder="请输入标签名称"></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="closeModal()">确认</button></div>
+    </div></div>
+    <script>function openModal(){document.getElementById('modalOverlay').classList.add('show')}function closeModal(){document.getElementById('modalOverlay').classList.remove('show')}</script>
+</body>
+</html>

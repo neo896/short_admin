@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>剧集价格设置</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="page-body">
+    <div class="page-header"><h2>剧集价格设置</h2></div>
+
+    <div class="card">
+        <div class="card-header"><h3>全局价格配置</h3></div>
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group"><label>单集金币价格</label><input class="form-control" type="number" value="30"></div>
+                <div class="form-group"><label>单集奖励币价格</label><input class="form-control" type="number" value="50"></div>
+            </div>
+            <p style="font-size:12px;color:var(--text-light);margin-bottom:16px">提示：优先使用奖励币解锁，不足部分使用金币扣除。未开通订阅会员用户不支持跳跃顺序越集解锁播放。</p>
+            <button class="btn btn-primary"><i class="fas fa-save"></i> 保存全局配置</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><h3>短剧单独定价（覆盖全局）</h3><button class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> 添加定价</button></div>
+        <div class="card-body"><div class="table-wrapper"><table>
+            <thead><tr><th>短剧名称</th><th>总集数</th><th>免费集数</th><th>金币价格/集</th><th>奖励币价格/集</th><th>操作</th></tr></thead>
+            <tbody>
+                <tr><td>霸道总裁爱上我</td><td>80</td><td>5</td><td><input class="form-control" value="50" style="width:80px"></td><td><input class="form-control" value="80" style="width:80px"></td><td><button class="btn btn-sm btn-link">保存</button><button class="btn btn-sm btn-link" style="color:var(--danger)">恢复默认</button></td></tr>
+                <tr><td>穿越时空的爱恋</td><td>60</td><td>3</td><td><input class="form-control" value="40" style="width:80px"></td><td><input class="form-control" value="65" style="width:80px"></td><td><button class="btn btn-sm btn-link">保存</button><button class="btn btn-sm btn-link" style="color:var(--danger)">恢复默认</button></td></tr>
+                <tr><td>重生之路</td><td>100</td><td>5</td><td><input class="form-control" value="35" style="width:80px"></td><td><input class="form-control" value="55" style="width:80px"></td><td><button class="btn btn-sm btn-link">保存</button><button class="btn btn-sm btn-link" style="color:var(--danger)">恢复默认</button></td></tr>
+            </tbody>
+        </table></div></div>
+    </div>
+</body>
+</html>

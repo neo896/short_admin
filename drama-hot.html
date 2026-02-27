@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>热门短剧配置</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="page-body">
+    <div class="page-header"><h2>热门短剧配置</h2><div class="page-header-actions"><button class="btn btn-primary" onclick="openModal()"><i class="fas fa-plus"></i> 添加热门短剧</button></div></div>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:20px">手动选择热门短剧，数量限制 5-8 个，用于首页Banner轮播和热门推荐展示</p>
+    <div class="card"><div class="card-body"><div class="table-wrapper"><table>
+        <thead><tr><th>排序</th><th>封面</th><th>短剧名称</th><th>分类</th><th>播放量</th><th>收藏数</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td><div style="width:50px;height:66px;background:linear-gradient(135deg,#6366f1,#818cf8);border-radius:4px"></div></td><td>霸道总裁爱上我</td><td><span class="tag tag-info">女频</span></td><td>1,860,000</td><td>12,500</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">上移</button><button class="btn btn-sm btn-link">下移</button><button class="btn btn-sm btn-link" style="color:var(--danger)">移除</button></td></tr>
+            <tr><td>2</td><td><div style="width:50px;height:66px;background:linear-gradient(135deg,#22c55e,#4ade80);border-radius:4px"></div></td><td>穿越时空的爱恋</td><td><span class="tag tag-info">古代</span></td><td>1,520,000</td><td>9,800</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">上移</button><button class="btn btn-sm btn-link">下移</button><button class="btn btn-sm btn-link" style="color:var(--danger)">移除</button></td></tr>
+            <tr><td>3</td><td><div style="width:50px;height:66px;background:linear-gradient(135deg,#f59e0b,#fbbf24);border-radius:4px"></div></td><td>重生之路</td><td><span class="tag tag-info">男频</span></td><td>1,380,000</td><td>8,200</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">上移</button><button class="btn btn-sm btn-link">下移</button><button class="btn btn-sm btn-link" style="color:var(--danger)">移除</button></td></tr>
+            <tr><td>4</td><td><div style="width:50px;height:66px;background:linear-gradient(135deg,#ef4444,#f87171);border-radius:4px"></div></td><td>豪门恩怨</td><td><span class="tag tag-info">都市</span></td><td>1,250,000</td><td>7,600</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">上移</button><button class="btn btn-sm btn-link">下移</button><button class="btn btn-sm btn-link" style="color:var(--danger)">移除</button></td></tr>
+            <tr><td>5</td><td><div style="width:50px;height:66px;background:linear-gradient(135deg,#06b6d4,#22d3ee);border-radius:4px"></div></td><td>甜蜜暴击</td><td><span class="tag tag-info">现代</span></td><td>1,180,000</td><td>6,900</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">上移</button><button class="btn btn-sm btn-link">下移</button><button class="btn btn-sm btn-link" style="color:var(--danger)">移除</button></td></tr>
+            <tr><td>6</td><td><div style="width:50px;height:66px;background:linear-gradient(135deg,#8b5cf6,#a78bfa);border-radius:4px"></div></td><td>逆袭人生</td><td><span class="tag tag-info">男频</span></td><td>1,050,000</td><td>5,800</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">上移</button><button class="btn btn-sm btn-link">下移</button><button class="btn btn-sm btn-link" style="color:var(--danger)">移除</button></td></tr>
+        </tbody>
+    </table></div></div></div>
+
+    <div class="modal-overlay" id="modalOverlay"><div class="modal">
+        <div class="modal-header"><h3>添加热门短剧</h3><button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <div class="form-group"><label>选择短剧</label><select class="form-control"><option>请选择短剧</option><option>都市传说</option><option>古代奇缘</option><option>校园风云</option><option>暗夜追踪</option></select></div>
+            <div class="form-group"><label>排序位置</label><input class="form-control" type="number" value="7"></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="closeModal()">确认</button></div>
+    </div></div>
+    <script>function openModal(){document.getElementById('modalOverlay').classList.add('show')}function closeModal(){document.getElementById('modalOverlay').classList.remove('show')}</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>搜索热搜配置</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="page-body">
+    <div class="page-header"><h2>搜索热搜配置</h2><div class="page-header-actions"><button class="btn btn-primary" onclick="openModal()"><i class="fas fa-plus"></i> 新增热搜</button></div></div>
+    <div class="card"><div class="card-body"><div class="table-wrapper"><table>
+        <thead><tr><th>排序</th><th>短剧名称</th><th>关联短剧ID</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td>霸道总裁爱上我</td><td>D001</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">上移</button><button class="btn btn-sm btn-link">下移</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+            <tr><td>2</td><td>穿越时空的爱恋</td><td>D002</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">上移</button><button class="btn btn-sm btn-link">下移</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+            <tr><td>3</td><td>重生之路</td><td>D003</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">上移</button><button class="btn btn-sm btn-link">下移</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+            <tr><td>4</td><td>豪门恩怨</td><td>D004</td><td><label class="switch"><input type="checkbox"><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">上移</button><button class="btn btn-sm btn-link">下移</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+            <tr><td>5</td><td>甜蜜暴击</td><td>D005</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td><td><button class="btn btn-sm btn-link">上移</button><button class="btn btn-sm btn-link">下移</button><button class="btn btn-sm btn-link" style="color:var(--danger)">删除</button></td></tr>
+        </tbody>
+    </table></div></div></div>
+
+    <div class="modal-overlay" id="modalOverlay"><div class="modal">
+        <div class="modal-header"><h3>新增热搜</h3><button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <div class="form-group"><label>选择短剧</label><select class="form-control"><option>请选择短剧</option><option>逆袭人生</option><option>都市传说</option><option>古代奇缘</option><option>校园风云</option></select></div>
+            <div class="form-group"><label>排序</label><input class="form-control" type="number" value="6"></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="closeModal()">确认</button></div>
+    </div></div>
+    <script>function openModal(){document.getElementById('modalOverlay').classList.add('show')}function closeModal(){document.getElementById('modalOverlay').classList.remove('show')}</script>
+</body>
+</html>

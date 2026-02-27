@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>短剧平台 - 后台管理系统</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo"><i class="fas fa-play-circle"></i><span>ShortDrama</span></div>
+        </div>
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item active" data-page="dashboard.html">
+                    <a href="#"><i class="fas fa-tachometer-alt"></i><span>数据看板</span></a>
+                </li>
+                <li class="nav-item has-submenu">
+                    <a href="#"><i class="fas fa-cogs"></i><span>系统管理</span><i class="fas fa-chevron-right arrow"></i></a>
+                    <ul class="submenu">
+                        <li data-page="sys-permission.html"><a href="#">权限分配</a></li>
+                        <li data-page="sys-users.html"><a href="#">用户管理</a></li>
+                        <li data-page="sys-roles.html"><a href="#">角色管理</a></li>
+                        <li data-page="sys-dict.html"><a href="#">公用字典表</a></li>
+                        <li data-page="sys-logs.html"><a href="#">操作日志</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item has-submenu">
+                    <a href="#"><i class="fas fa-users"></i><span>平台用户管理</span><i class="fas fa-chevron-right arrow"></i></a>
+                    <ul class="submenu">
+                        <li data-page="user-vip.html"><a href="#">订阅会员管理</a></li>
+                        <li data-page="user-normal.html"><a href="#">普通用户管理</a></li>
+                        <li data-page="user-ban.html"><a href="#">封禁操作</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item has-submenu">
+                    <a href="#"><i class="fas fa-briefcase"></i><span>业务管理</span><i class="fas fa-chevron-right arrow"></i></a>
+                    <ul class="submenu">
+                        <li data-page="biz-banner.html"><a href="#">Banner管理</a></li>
+                        <li data-page="biz-reward.html"><a href="#">奖励币配置</a></li>
+                        <li data-page="biz-task.html"><a href="#">每日任务配置</a></li>
+                        <li data-page="biz-price.html"><a href="#">剧集价格设置</a></li>
+                        <li data-page="biz-hotsearch.html"><a href="#">搜索热搜配置</a></li>
+                        <li data-page="biz-feedback.html"><a href="#">用户反馈管理</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item has-submenu">
+                    <a href="#"><i class="fas fa-coins"></i><span>充值管理</span><i class="fas fa-chevron-right arrow"></i></a>
+                    <ul class="submenu">
+                        <li data-page="pay-config.html"><a href="#">充值配置</a></li>
+                        <li data-page="pay-subscribe.html"><a href="#">订阅会员配置</a></li>
+                        <li data-page="pay-records.html"><a href="#">充值/订阅记录</a></li>
+                        <li data-page="pay-orders.html"><a href="#">充值订单管理</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item has-submenu">
+                    <a href="#"><i class="fas fa-film"></i><span>短剧管理</span><i class="fas fa-chevron-right arrow"></i></a>
+                    <ul class="submenu">
+                        <li data-page="drama-category.html"><a href="#">分类管理</a></li>
+                        <li data-page="drama-tags.html"><a href="#">标签管理</a></li>
+                        <li data-page="drama-list.html"><a href="#">短剧列表</a></li>
+                        <li data-page="drama-hot.html"><a href="#">热门短剧配置</a></li>
+                        <li data-page="drama-upload.html"><a href="#">短剧上传</a></li>
+                        <li data-page="drama-stats.html"><a href="#">短剧统计</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item has-submenu">
+                    <a href="#"><i class="fas fa-bell"></i><span>推送集成</span><i class="fas fa-chevron-right arrow"></i></a>
+                    <ul class="submenu">
+                        <li data-page="push-msg.html"><a href="#">消息管理</a></li>
+                        <li data-page="push-config.html"><a href="#">推送配置</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- 主内容区 -->
+    <div class="main-wrapper">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="toggle-btn" id="toggleSidebar"><i class="fas fa-bars"></i></button>
+                <div class="breadcrumb" id="breadcrumb"><span>首页</span><span class="sep">/</span><span>数据看板</span></div>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-item"><i class="fas fa-bell"></i><span class="badge">3</span></div>
+                <div class="topbar-item"><i class="fas fa-expand"></i></div>
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=6366f1&color=fff&size=32" alt="avatar" class="avatar">
+                    <span class="username">Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+        <iframe id="pageFrame" class="page-frame" src="dashboard.html"></iframe>
+    </div>
+
+    <script>
+    // 侧边栏折叠
+    document.getElementById('toggleSidebar').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+    // 子菜单展开
+    document.querySelectorAll('.nav-item.has-submenu > a').forEach(item => {
+        item.addEventListener('click', e => {
+            e.preventDefault();
+            const parent = item.parentElement;
+            document.querySelectorAll('.nav-item.has-submenu').forEach(el => { if (el !== parent) el.classList.remove('open'); });
+            parent.classList.toggle('open');
+        });
+    });
+    // 页面导航
+    const crumbMap = {
+        'dashboard.html': '数据看板',
+        'sys-permission.html': '系统管理 / 权限分配',
+        'sys-users.html': '系统管理 / 用户管理',
+        'sys-roles.html': '系统管理 / 角色管理',
+        'sys-dict.html': '系统管理 / 公用字典表',
+        'sys-logs.html': '系统管理 / 操作日志',
+        'user-vip.html': '平台用户管理 / 订阅会员管理',
+        'user-normal.html': '平台用户管理 / 普通用户管理',
+        'user-ban.html': '平台用户管理 / 封禁操作',
+        'biz-banner.html': '业务管理 / Banner管理',
+        'biz-reward.html': '业务管理 / 奖励币配置',
+        'biz-task.html': '业务管理 / 每日任务配置',
+        'biz-price.html': '业务管理 / 剧集价格设置',
+        'biz-hotsearch.html': '业务管理 / 搜索热搜配置',
+        'biz-feedback.html': '业务管理 / 用户反馈管理',
+        'pay-config.html': '充值管理 / 充值配置',
+        'pay-subscribe.html': '充值管理 / 订阅会员配置',
+        'pay-records.html': '充值管理 / 充值/订阅记录',
+        'pay-orders.html': '充值管理 / 充值订单管理',
+        'drama-category.html': '短剧管理 / 分类管理',
+        'drama-tags.html': '短剧管理 / 标签管理',
+        'drama-list.html': '短剧管理 / 短剧列表',
+        'drama-hot.html': '短剧管理 / 热门短剧配置',
+        'drama-upload.html': '短剧管理 / 短剧上传',
+        'drama-stats.html': '短剧管理 / 短剧统计',
+        'push-msg.html': '推送集成 / 消息管理',
+        'push-config.html': '推送集成 / 推送配置',
+    };
+    document.querySelectorAll('[data-page]').forEach(item => {
+        item.addEventListener('click', e => {
+            e.preventDefault();
+            const page = item.dataset.page;
+            // 高亮
+            document.querySelectorAll('[data-page]').forEach(el => el.classList.remove('active'));
+            item.classList.add('active');
+            // 面包屑
+            document.getElementById('breadcrumb').innerHTML = '<span>首页</span><span class="sep">/</span><span>' + (crumbMap[page] || '') + '</span>';
+            // 加载页面
+            document.getElementById('pageFrame').src = page;
+        });
+    });
+    </script>
+</body>
+</html>

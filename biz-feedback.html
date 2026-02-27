@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户反馈管理</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="page-body">
+    <div class="page-header"><h2>用户反馈管理</h2></div>
+    <div class="filter-bar">
+        <div class="filter-group"><label>时间：</label><input class="form-control" type="date" style="width:140px"><span style="color:var(--text-light)">-</span><input class="form-control" type="date" style="width:140px"></div>
+        <div class="filter-group"><label>状态：</label><select class="form-control" style="width:120px"><option>全部</option><option>待处理</option><option>已处理</option></select></div>
+        <button class="btn btn-primary btn-sm"><i class="fas fa-search"></i> 搜索</button>
+        <button class="btn btn-secondary btn-sm"><i class="fas fa-redo"></i> 重置</button>
+    </div>
+    <div class="card"><div class="card-body"><div class="table-wrapper"><table>
+        <thead><tr><th>反馈ID</th><th>用户</th><th>反馈内容</th><th>提交时间</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+            <tr><td>F001</td><td>Alex (U20001)</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">视频播放卡顿，特别是在切换清晰度的时候经常出现缓冲</td><td>2025-01-15 08:30</td><td><span class="tag tag-warning">待处理</span></td><td><button class="btn btn-sm btn-link" onclick="openModal()">查看</button><button class="btn btn-sm btn-success">标记已处理</button></td></tr>
+            <tr><td>F002</td><td>Emma (U20002)</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">希望能增加更多的短剧分类，比如科幻类</td><td>2025-01-14 16:20</td><td><span class="tag tag-warning">待处理</span></td><td><button class="btn btn-sm btn-link">查看</button><button class="btn btn-sm btn-success">标记已处理</button></td></tr>
+            <tr><td>F003</td><td>Chris (U20003)</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">支付完成后金币没有到账，订单号ORD20250113010</td><td>2025-01-13 10:15</td><td><span class="tag tag-success">已处理</span></td><td><button class="btn btn-sm btn-link">查看</button></td></tr>
+            <tr><td>F004</td><td>Frank (U20005)</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">APP偶尔闪退，特别是在刷剧页面快速滑动时</td><td>2025-01-12 14:50</td><td><span class="tag tag-warning">待处理</span></td><td><button class="btn btn-sm btn-link">查看</button><button class="btn btn-sm btn-success">标记已处理</button></td></tr>
+            <tr><td>F005</td><td>Sarah (U10004)</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">建议增加倍速播放功能，目前只有暂停和播放</td><td>2025-01-11 09:30</td><td><span class="tag tag-success">已处理</span></td><td><button class="btn btn-sm btn-link">查看</button></td></tr>
+        </tbody>
+    </table></div>
+    <div class="table-pagination"><div class="pagination-info">共 48 条记录，第 1/5 页</div><div class="pagination-btns"><button><i class="fas fa-chevron-left"></i></button><button class="active">1</button><button>2</button><button>3</button><button>4</button><button>5</button><button><i class="fas fa-chevron-right"></i></button></div></div>
+    </div></div>
+
+    <div class="modal-overlay" id="modalOverlay"><div class="modal">
+        <div class="modal-header"><h3>反馈详情</h3><button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <p style="margin-bottom:8px"><strong>用户：</strong>Alex (U20001)</p>
+            <p style="margin-bottom:8px"><strong>时间：</strong>2025-01-15 08:30</p>
+            <p style="margin-bottom:16px"><strong>内容：</strong>视频播放卡顿，特别是在切换清晰度的时候经常出现缓冲，希望能优化一下播放体验。在WiFi环境下也会出现这个问题。</p>
+            <div class="form-group"><label>回复内容</label><textarea class="form-control" placeholder="请输入回复内容"></textarea></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">取消</button><button class="btn btn-success" onclick="closeModal()">回复并标记已处理</button></div>
+    </div></div>
+    <script>function openModal(){document.getElementById('modalOverlay').classList.add('show')}function closeModal(){document.getElementById('modalOverlay').classList.remove('show')}</script>
+</body>
+</html>

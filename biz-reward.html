@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奖励币配置</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="page-body">
+    <div class="page-header"><h2>奖励币配置</h2></div>
+
+    <div class="card">
+        <div class="card-header"><h3>签到奖励（7天循环）</h3></div>
+        <div class="card-body">
+            <p style="font-size:12px;color:var(--text-light);margin-bottom:16px">说明：用户连续签到7天为一个循环，中断后重置从第1天开始</p>
+            <div class="table-wrapper"><table>
+                <thead><tr><th>天数</th><th>第1天</th><th>第2天</th><th>第3天</th><th>第4天</th><th>第5天</th><th>第6天</th><th>第7天</th></tr></thead>
+                <tbody><tr><td>奖励币</td><td><input class="form-control" value="10" style="width:70px"></td><td><input class="form-control" value="15" style="width:70px"></td><td><input class="form-control" value="20" style="width:70px"></td><td><input class="form-control" value="25" style="width:70px"></td><td><input class="form-control" value="30" style="width:70px"></td><td><input class="form-control" value="40" style="width:70px"></td><td><input class="form-control" value="60" style="width:70px"></td></tr></tbody>
+            </table></div>
+            <div style="margin-top:16px"><button class="btn btn-primary"><i class="fas fa-save"></i> 保存签到配置</button></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><h3>新手任务奖励</h3></div>
+        <div class="card-body">
+            <p style="font-size:12px;color:var(--text-light);margin-bottom:16px">说明：仅首次完成可领取奖励，不可重复领取</p>
+            <div class="table-wrapper"><table>
+                <thead><tr><th>任务名称</th><th>描述</th><th>奖励币数量</th><th>状态</th></tr></thead>
+                <tbody>
+                    <tr><td>绑定Google账号</td><td>首次绑定Google第三方账号</td><td><input class="form-control" value="50" style="width:80px"></td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td></tr>
+                    <tr><td>绑定Facebook账号</td><td>首次绑定Facebook第三方账号</td><td><input class="form-control" value="50" style="width:80px"></td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td></tr>
+                    <tr><td>绑定邮箱</td><td>首次绑定邮箱地址</td><td><input class="form-control" value="30" style="width:80px"></td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td></tr>
+                </tbody>
+            </table></div>
+            <div style="margin-top:16px"><button class="btn btn-primary"><i class="fas fa-save"></i> 保存新手任务配置</button></div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>推送配置</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="page-body">
+    <div class="page-header"><h2>推送配置</h2></div>
+
+    <div class="card">
+        <div class="card-header"><h3>推送消息类型配置</h3></div>
+        <div class="card-body">
+            <p style="font-size:12px;color:var(--text-light);margin-bottom:16px">配置各类推送消息的开关和模板，用户端将根据此配置接收对应消息</p>
+            <div class="table-wrapper"><table>
+                <thead><tr><th>消息类型</th><th>描述</th><th>推送方式</th><th>模板内容</th><th>状态</th></tr></thead>
+                <tbody>
+                    <tr><td>充值成功</td><td>用户充值金币成功后推送</td><td><span class="tag tag-info">站内 + 推送</span></td><td style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">恭喜您成功充值 {amount}，获得 {coins} 金币！</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td></tr>
+                    <tr><td>订阅成功</td><td>用户订阅会员成功后推送</td><td><span class="tag tag-info">站内 + 推送</span></td><td style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">恭喜您成功开通 {vip_type}，尽享全部短剧！</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td></tr>
+                    <tr><td>系统消息</td><td>平台公告、活动通知等</td><td><span class="tag tag-warning">推送</span></td><td style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">自定义内容</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td></tr>
+                    <tr><td>订单状态</td><td>订单状态变更通知</td><td><span class="tag tag-success">站内</span></td><td style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">您的订单 {order_no} 状态已更新为 {status}</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td></tr>
+                    <tr><td>订阅到期提醒</td><td>会员到期前7天提醒</td><td><span class="tag tag-info">站内 + 推送</span></td><td style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">您的 {vip_type} 将于 {expire_date} 到期，请及时续费</td><td><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td></tr>
+                </tbody>
+            </table></div>
+            <div style="margin-top:16px"><button class="btn btn-primary"><i class="fas fa-save"></i> 保存配置</button></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><h3>推送渠道配置</h3></div>
+        <div class="card-body">
+            <div class="table-wrapper"><table>
+                <thead><tr><th>渠道</th><th>平台</th><th>配置状态</th><th>描述</th><th>操作</th></tr></thead>
+                <tbody>
+                    <tr><td><i class="fab fa-apple" style="font-size:18px;margin-right:6px"></i> APNs</td><td>iOS</td><td><span class="tag tag-success">已配置</span></td><td>Apple Push Notification service</td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link">测试推送</button></td></tr>
+                    <tr><td><i class="fab fa-google" style="font-size:18px;margin-right:6px;color:#ea4335"></i> FCM</td><td>Android</td><td><span class="tag tag-success">已配置</span></td><td>Firebase Cloud Messaging</td><td><button class="btn btn-sm btn-link">编辑</button><button class="btn btn-sm btn-link">测试推送</button></td></tr>
+                </tbody>
+            </table></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><h3>推送统计（近7天）</h3></div>
+        <div class="card-body">
+            <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:0">
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fas fa-paper-plane"></i></div>
+                    <div class="stat-info"><h3>12,580</h3><p>推送总数</p></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-info"><h3>11,920</h3><p>送达成功</p></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue"><i class="fas fa-eye"></i></div>
+                    <div class="stat-info"><h3>8,450</h3><p>已读数</p></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange"><i class="fas fa-mouse-pointer"></i></div>
+                    <div class="stat-info"><h3>3,280</h3><p>点击数</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
